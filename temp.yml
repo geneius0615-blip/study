@@ -1,1 +1,3 @@
 git config --global --get credential.credentialStore
+
+git config --global credential.credentialStore dpapi
