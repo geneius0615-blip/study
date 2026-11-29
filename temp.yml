@@ -23,3 +23,5 @@ Write-Output "SAVE_RC=$LASTEXITCODE"
 
 Remove-Variable pat
 
+
+git ls-remote "실제 Git 저장소 URL" HEAD
