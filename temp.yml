@@ -1,1 +1,1 @@
--c "http.extraHeader=Authorization: Basic $basic"
+git config --global --get credential.credentialStore
