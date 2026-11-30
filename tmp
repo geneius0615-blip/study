@@ -1,16 +1,16 @@
-$testUrl = $originalUrl.TrimEnd('/') + "/info/refs?service=git-upload-pack"
+$repoUrl = (
+    $originOutput |
+    ForEach-Object { "$_".Trim() } |
+    Where-Object { $_ -match '^https://[^\s]+$' } |
+    Select-Object -First 1
+)
 
-$curlConfig = "header = `"Authorization: Basic $basic`""
+[Console]::Error.WriteLine(
+    "DIAG_URL_EXISTS=$(-not [string]::IsNullOrWhiteSpace($repoUrl))"
+)
 
-$httpResult = $curlConfig | & curl.exe -q `
-    --config - `
-    --silent `
-    --max-time 20 `
-    --output NUL `
-    --write-out "%{http_code}" `
-    $testUrl
+if ([string]::IsNullOrWhiteSpace($repoUrl)) {
+    throw "Git origin URL not found"
+}
 
-$curlRc = $LASTEXITCODE
-
-[Console]::Error.WriteLine("DIAG_HTTP_CODE=$httpResult")
-[Console]::Error.WriteLine("DIAG_CURL_RC=$curlRc")
+$testUrl = $repoUrl.TrimEnd('/') + "/info/refs?service=git-upload-pack"
