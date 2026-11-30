@@ -1,7 +1,15 @@
-- name: Check Git execution account
-  win_whoami:
-  become: true
-  become_method: runas
-  become_user: "{{ ansible_user }}"
-  become_flags: logon_type=interactive logon_flags=with_profile
-  register: git_user_check
+$headerCheck = & $gitExe -C $sourceDir `
+    config --get-urlmatch http.extraHeader $originUrl 2>&1
+
+$headerRc = $LASTEXITCODE
+
+[Console]::Error.WriteLine("DIAG_HEADER_RC=$headerRc")
+[Console]::Error.WriteLine(
+    "DIAG_HEADER_MATCH=$($headerCheck -ceq "Authorization: Basic $basic" -contains $true)"
+)
+
+
+
+$headerMatch = @($headerCheck) -ccontains "Authorization: Basic $basic"
+
+[Console]::Error.WriteLine("DIAG_HEADER_MATCH=$headerMatch")
