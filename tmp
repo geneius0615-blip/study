@@ -1,9 +1,7 @@
 - name: Check Git execution account
   win_whoami:
+  become: true
+  become_method: runas
+  become_user: "{{ ansible_user }}"
+  become_flags: logon_type=interactive logon_flags=with_profile
   register: git_user_check
-
-- name: Show Git execution account
-  debug:
-    msg:
-      - "LOGON_TYPE={{ git_user_check.logon_type }}"
-      - "ACCOUNT={{ git_user_check.account.account_name }}"
