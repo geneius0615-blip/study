@@ -22,3 +22,9 @@ $rc = $LASTEXITCODE
             | default([])
             | select('match', '^(IS_PROD|PAT_AUTH_STARTED|PAT_EXISTS|BASIC_EXISTS|PAT_AUTH_RC|FETCH_RC)=')
             | list }}"
+
+
+
+      - "{{ imap_manager_download.stdout
+            | default('')
+            | regex_findall('IS_PROD=[A-Za-z]+') }}"
