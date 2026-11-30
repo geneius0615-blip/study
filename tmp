@@ -1,6 +1,16 @@
-[Console]::Error.WriteLine("DIAG_IS_PROD=$isProd")
+$testUrl = $originalUrl.TrimEnd('/') + "/info/refs?service=git-upload-pack"
 
-$rc = $LASTEXITCODE
-[Console]::Error.WriteLine("DIAG_AUTH_RC=$rc")
+$curlConfig = "header = `"Authorization: Basic $basic`""
 
-- "{{ imap_manager_download.stderr | default('') | regex_findall('DIAG_[A-Z_]+=[A-Za-z0-9]+') }}"
+$httpResult = $curlConfig | & curl.exe -q `
+    --config - `
+    --silent `
+    --max-time 20 `
+    --output NUL `
+    --write-out "%{http_code}" `
+    $testUrl
+
+$curlRc = $LASTEXITCODE
+
+[Console]::Error.WriteLine("DIAG_HTTP_CODE=$httpResult")
+[Console]::Error.WriteLine("DIAG_CURL_RC=$curlRc")
