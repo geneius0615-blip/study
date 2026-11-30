@@ -3,3 +3,14 @@ $gitUser = "기존 Git 사용자명"
 $basic = [Convert]::ToBase64String(
     [Text.Encoding]::UTF8.GetBytes("${gitUser}:$pat")
 )
+
+
+$env:GIT_TERMINAL_PROMPT = "0"
+$env:GCM_INTERACTIVE = "Never"
+
+git -c "credential.helper=" `
+    -c "http.extraHeader=" `
+    -c "http.extraHeader=Authorization: Basic $basic" `
+    ls-remote $repoUrl HEAD
+
+$LASTEXITCODE
