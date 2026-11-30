@@ -15,3 +15,10 @@ $result = & $gitExe `
     $originalUrl "refs/heads/$branch" 2>&1
 
 $rc = $LASTEXITCODE
+
+
+
+      - "{{ imap_manager_download.stdout_lines
+            | default([])
+            | select('match', '^(IS_PROD|PAT_AUTH_STARTED|PAT_EXISTS|BASIC_EXISTS|PAT_AUTH_RC|FETCH_RC)=')
+            | list }}"
