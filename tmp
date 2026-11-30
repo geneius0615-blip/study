@@ -1,4 +1,6 @@
-- "STDOUT_LENGTH={{ imap_manager_download.stdout | default('') | length }}"
-- "STDERR_LENGTH={{ imap_manager_download.stderr | default('') | length }}"
-- "SKIPPED={{ imap_manager_download.skipped | default(false) }}"
-- "RC={{ imap_manager_download.rc | default('NONE') }}"
+[Console]::Error.WriteLine("DIAG_IS_PROD=$isProd")
+
+$rc = $LASTEXITCODE
+[Console]::Error.WriteLine("DIAG_AUTH_RC=$rc")
+
+- "{{ imap_manager_download.stderr | default('') | regex_findall('DIAG_[A-Z_]+=[A-Za-z0-9]+') }}"
