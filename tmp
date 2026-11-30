@@ -1,16 +1,9 @@
-$gitUser = "기존 Git 사용자명"
+- name: Check Git execution account
+  win_whoami:
+  register: git_user_check
 
-$basic = [Convert]::ToBase64String(
-    [Text.Encoding]::UTF8.GetBytes("${gitUser}:$pat")
-)
-
-
-$env:GIT_TERMINAL_PROMPT = "0"
-$env:GCM_INTERACTIVE = "Never"
-
-git -c "credential.helper=" `
-    -c "http.extraHeader=" `
-    -c "http.extraHeader=Authorization: Basic $basic" `
-    ls-remote $repoUrl HEAD
-
-$LASTEXITCODE
+- name: Show Git execution account
+  debug:
+    msg:
+      - "LOGON_TYPE={{ git_user_check.logon_type }}"
+      - "ACCOUNT={{ git_user_check.account.account_name }}"
