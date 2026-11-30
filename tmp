@@ -1,30 +1,4 @@
-$env:GIT_TERMINAL_PROMPT = "0"
-$env:GCM_INTERACTIVE = "Never"
-
-Remove-Item Env:GIT_ASKPASS -ErrorAction SilentlyContinue
-Remove-Item Env:SSH_ASKPASS -ErrorAction SilentlyContinue
-
-
-$result = & $gitExe `
-    -c "credential.helper=" `
-    -c "credential.interactive=false" `
-    -c "core.askPass=" `
-    -c "http.extraHeader=" `
-    -c "http.extraHeader=Authorization: Basic $basic" `
-    ls-remote --exit-code `
-    $originalUrl "refs/heads/$branch" 2>&1
-
-$rc = $LASTEXITCODE
-
-
-
-      - "{{ imap_manager_download.stdout_lines
-            | default([])
-            | select('match', '^(IS_PROD|PAT_AUTH_STARTED|PAT_EXISTS|BASIC_EXISTS|PAT_AUTH_RC|FETCH_RC)=')
-            | list }}"
-
-
-
-      - "{{ imap_manager_download.stdout
-            | default('')
-            | regex_findall('IS_PROD=[A-Za-z]+') }}"
+- "STDOUT_LENGTH={{ imap_manager_download.stdout | default('') | length }}"
+- "STDERR_LENGTH={{ imap_manager_download.stderr | default('') | length }}"
+- "SKIPPED={{ imap_manager_download.skipped | default(false) }}"
+- "RC={{ imap_manager_download.rc | default('NONE') }}"
