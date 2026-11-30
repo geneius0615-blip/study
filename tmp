@@ -1,16 +1,5 @@
-$repoUrl = (
-    $originOutput |
-    ForEach-Object { "$_".Trim() } |
-    Where-Object { $_ -match '^https://[^\s]+$' } |
-    Select-Object -First 1
+$gitUser = "기존 Git 사용자명"
+
+$basic = [Convert]::ToBase64String(
+    [Text.Encoding]::UTF8.GetBytes("${gitUser}:$pat")
 )
-
-[Console]::Error.WriteLine(
-    "DIAG_URL_EXISTS=$(-not [string]::IsNullOrWhiteSpace($repoUrl))"
-)
-
-if ([string]::IsNullOrWhiteSpace($repoUrl)) {
-    throw "Git origin URL not found"
-}
-
-$testUrl = $repoUrl.TrimEnd('/') + "/info/refs?service=git-upload-pack"
