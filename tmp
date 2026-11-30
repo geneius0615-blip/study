@@ -1,15 +1,3 @@
-$headerCheck = & $gitExe -C $sourceDir `
-    config --get-urlmatch http.extraHeader $originUrl 2>&1
-
-$headerRc = $LASTEXITCODE
-
-[Console]::Error.WriteLine("DIAG_HEADER_RC=$headerRc")
-[Console]::Error.WriteLine(
-    "DIAG_HEADER_MATCH=$($headerCheck -ceq "Authorization: Basic $basic" -contains $true)"
-)
-
-
-
-$headerMatch = @($headerCheck) -ccontains "Authorization: Basic $basic"
-
-[Console]::Error.WriteLine("DIAG_HEADER_MATCH=$headerMatch")
+set GIT_TERMINAL_PROMPT=0
+set GCM_INTERACTIVE=Never
+git ls-remote "실제 Git 저장소 URL" HEAD
