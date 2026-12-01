@@ -11,3 +11,10 @@ $env:GCM_INTERACTIVE = "Never"
 $env:GIT_CONFIG_COUNT = "1"
 $env:GIT_CONFIG_KEY_0 = "http.https://github.samsungds.net/.extraHeader"
 $env:GIT_CONFIG_VALUE_0 = "Authorization: Basic $basic"
+
+
+$url = "https://github.samsungds.net/digital-twin-studio/imap-source.git"
+
+git -c "credential.helper=" ls-remote --exit-code $url "refs/heads/main"
+
+Write-Output "AUTH_RC=$LASTEXITCODE"
