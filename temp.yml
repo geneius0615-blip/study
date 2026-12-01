@@ -1,4 +1,5 @@
-$sourceDir = "실제 Git 소스 폴더 경로"
+$testDir = Join-Path $env:TEMP ("imap-git-test-" + [guid]::NewGuid().ToString())
 
+git -c "credential.helper=" clone --depth 1 --branch main --no-checkout $url $testDir
 
-Test-Path (Join-Path $sourceDir ".git")
+Write-Output "CLONE_RC=$LASTEXITCODE"
