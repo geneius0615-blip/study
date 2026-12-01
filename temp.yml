@@ -1,20 +1,4 @@
-$pat = [System.IO.File]::ReadAllText($patFile).Trim()
-$gitUser = "기존 GitHub 계정명"
-
-$basic = [Convert]::ToBase64String(
-    [Text.Encoding]::UTF8.GetBytes("${gitUser}:$pat")
-)
-
-$env:GIT_TERMINAL_PROMPT = "0"
-$env:GCM_INTERACTIVE = "Never"
-
-$env:GIT_CONFIG_COUNT = "1"
-$env:GIT_CONFIG_KEY_0 = "http.https://github.samsungds.net/.extraHeader"
-$env:GIT_CONFIG_VALUE_0 = "Authorization: Basic $basic"
+$sourceDir = "실제 Git 소스 폴더 경로"
 
 
-$url = "https://github.samsungds.net/digital-twin-studio/imap-source.git"
-
-git -c "credential.helper=" ls-remote --exit-code $url "refs/heads/main"
-
-Write-Output "AUTH_RC=$LASTEXITCODE"
+Test-Path (Join-Path $sourceDir ".git")
