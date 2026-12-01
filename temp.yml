@@ -1,19 +1,13 @@
+$pat = [System.IO.File]::ReadAllText($patFile).Trim()
+$gitUser = "기존 GitHub 계정명"
+
+$basic = [Convert]::ToBase64String(
+    [Text.Encoding]::UTF8.GetBytes("${gitUser}:$pat")
+)
+
 $env:GIT_TERMINAL_PROMPT = "0"
 $env:GCM_INTERACTIVE = "Never"
 
-$patFile = "C:\ProgramData\IMAPDeploy\git-pat.txt"
-$pat = [System.IO.File]::ReadAllText($patFile).Trim()
-
-$gitUser = "기존 GitHub 계정명"
-
-@"
-protocol=https
-host=github.samsungds.net
-username=$gitUser
-password=$pat
-
-"@ | git credential approve
-
-Write-Output "SAVE_RC=$LASTEXITCODE"
-
-Remove-Variable pat
+$env:GIT_CONFIG_COUNT = "1"
+$env:GIT_CONFIG_KEY_0 = "http.https://github.samsungds.net/.extraHeader"
+$env:GIT_CONFIG_VALUE_0 = "Authorization: Basic $basic"
