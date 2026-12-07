@@ -1,5 +1,16 @@
-$testDir = Join-Path $env:TEMP ("imap-git-test-" + [guid]::NewGuid().ToString())
+$tarFile = "실제 압축파일 전체 경로"
+$destDir = "C:\Temp\imap-admin-test"
 
-git -c "credential.helper=" clone --depth 1 --branch main --no-checkout $url $testDir
+New-Item -ItemType Directory -Force -Path $destDir
 
-Write-Output "CLONE_RC=$LASTEXITCODE"
+tar.exe -xf $tarFile -C $destDir
+
+Write-Host "TAR_RC=$LASTEXITCODE"
+
+
+
+
+Get-ChildItem $destDir -Force
+
+Get-ChildItem $destDir -Recurse -Filter index.html |
+    Select-Object FullName
