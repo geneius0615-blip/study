@@ -1,0 +1,4 @@
+- name: Stop nginx service
+  ansible.windows.win_service:
+    name: nginx
+    state: stopped
